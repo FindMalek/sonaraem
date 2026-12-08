@@ -12,6 +12,7 @@ export const webEnv = createEnv({
 	client: {
 		...clientModule.client,
 		...urlsModule.client,
+		...observabilityModule.client,
 	},
 	runtimeEnv: createNextjsRuntimeEnv(),
 	emptyStringAsUndefined: true,

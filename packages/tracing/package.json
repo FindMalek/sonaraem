@@ -7,6 +7,14 @@
 		".": {
 			"types": "./src/index.ts",
 			"default": "./src/index.ts"
+		},
+		"./glitchtip": {
+			"types": "./src/glitchtip.ts",
+			"default": "./src/glitchtip.ts"
+		},
+		"./glitchtip-browser": {
+			"types": "./src/glitchtip-browser.ts",
+			"default": "./src/glitchtip-browser.ts"
 		}
 	},
 	"scripts": {
@@ -31,6 +39,8 @@
 		"@opentelemetry/sdk-trace-base": "catalog:",
 		"@opentelemetry/semantic-conventions": "catalog:",
 		"@orpc/otel": "catalog:",
+		"@sentry/browser": "^9.47.2",
+		"@sentry/node": "^9.47.2",
 		"@sonaraem/env": "workspace:*",
 		"pino": "^10.3.1"
 	},

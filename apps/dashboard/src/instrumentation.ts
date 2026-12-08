@@ -1,13 +1,15 @@
 import { dashboardEnv } from "@sonaraem/env/presets/dashboard";
 import { registerTracing } from "@sonaraem/tracing";
+import type { Instrumentation } from "next";
 
-export function register() {
+export async function register() {
 	if (dashboardEnv.SONARAEM_OTEL_SERVICE_NAME) {
 		registerTracing({
 			serviceName:
 				dashboardEnv.SONARAEM_OTEL_SERVICE_NAME ?? "sonaraem-dashboard",
 			samplingRate: dashboardEnv.SONARAEM_OTEL_SAMPLING_RATE,
 			enabled: dashboardEnv.SONARAEM_OTEL_ENABLED,
+			environment: dashboardEnv.OBS_ENVIRONMENT,
 			otlp:
 				dashboardEnv.SONARAEM_OTEL_EXPORTER_OTLP_ENDPOINT ||
 				dashboardEnv.SONARAEM_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
@@ -25,4 +27,22 @@ export function register() {
 					: undefined,
 		});
 	}
+
+	if (process.env.NEXT_RUNTIME === "nodejs") {
+		const { startGlitchtip } = await import("@sonaraem/tracing/glitchtip");
+		await startGlitchtip({
+			dsn: dashboardEnv.GLITCHTIP_DSN,
+			environment: dashboardEnv.OBS_ENVIRONMENT,
+		});
+	}
 }
+
+export const onRequestError: Instrumentation.onRequestError = async (
+	error,
+	request,
+	context,
+) => {
+	if (process.env.NEXT_RUNTIME !== "nodejs") return;
+	const { captureRequestError } = await import("@sonaraem/tracing/glitchtip");
+	await captureRequestError(error, request, context);
+};

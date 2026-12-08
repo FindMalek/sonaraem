@@ -17,6 +17,7 @@
 		"@sonaraem/env": "workspace:*",
 		"@sonaraem/logger": "workspace:*",
 		"@sonaraem/orpc": "workspace:*",
+		"@sonaraem/tracing": "workspace:*",
 		"@sonaraem/ui": "workspace:*",
 		"@tanstack/react-form": "^1.33.5",
 		"@tanstack/react-query": "catalog:",
