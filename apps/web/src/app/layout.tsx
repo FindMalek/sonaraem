@@ -1,4 +1,6 @@
 import "@sonaraem/ui/styles/globals.css";
+import { env } from "@sonaraem/env/web";
+import { UmamiScript } from "@sonaraem/ui";
 import type { Metadata, Viewport } from "next";
 
 import AppProviders from "@/components/app-providers";
@@ -78,6 +80,10 @@ export default function RootLayout({
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
 				/>
 				<AppProviders>{children}</AppProviders>
+				<UmamiScript
+					url={env.NEXT_PUBLIC_UMAMI_URL}
+					websiteId={env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+				/>
 			</body>
 		</html>
 	);

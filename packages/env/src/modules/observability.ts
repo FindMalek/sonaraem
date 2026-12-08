@@ -18,5 +18,12 @@ export const observabilityModule = {
 		SONARAEM_OTEL_EXPORTER_OTLP_HEADERS: z.string().optional(),
 		SONARAEM_OTEL_EXPORTER_OTLP_PROTOCOL: z.enum(["http/protobuf"]).optional(),
 		SONARAEM_OTEL_EXPORTER_OTLP_COMPRESSION: z.enum(["gzip"]).optional(),
+		GLITCHTIP_DSN: z.string().optional(),
+		OBS_ENVIRONMENT: z.string().optional(),
+	},
+	client: {
+		NEXT_PUBLIC_UMAMI_URL: z.url().optional(),
+		NEXT_PUBLIC_UMAMI_WEBSITE_ID: z.string().optional(),
+		NEXT_PUBLIC_GLITCHTIP_DSN: z.string().optional(),
 	},
 } as const;
