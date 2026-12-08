@@ -26,7 +26,8 @@ function scrubBreadcrumb(breadcrumb: Breadcrumb) {
 }
 
 function environmentFromHost(hostname: string) {
-	if (hostname === "localhost" || hostname === "127.0.0.1") return "development";
+	if (hostname === "localhost" || hostname === "127.0.0.1")
+		return "development";
 	if (hostname.includes(".preview.")) return "preview";
 	if (hostname.startsWith("staging.")) return "staging";
 	return "production";

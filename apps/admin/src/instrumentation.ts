@@ -1,6 +1,6 @@
-import type { Instrumentation } from "next";
 import { adminEnv } from "@sonaraem/env/presets/admin";
 import { registerTracing } from "@sonaraem/tracing";
+import type { Instrumentation } from "next";
 
 export async function register() {
 	if (adminEnv.SONARAEM_OTEL_SERVICE_NAME) {

@@ -1,12 +1,11 @@
-import type { Instrumentation } from "next";
 import { webEnv } from "@sonaraem/env/presets/web";
 import { registerTracing } from "@sonaraem/tracing";
+import type { Instrumentation } from "next";
 
 export async function register() {
 	if (webEnv.SONARAEM_OTEL_SERVICE_NAME) {
 		registerTracing({
-			serviceName:
-				webEnv.SONARAEM_OTEL_SERVICE_NAME ?? "sonaraem-web",
+			serviceName: webEnv.SONARAEM_OTEL_SERVICE_NAME ?? "sonaraem-web",
 			samplingRate: webEnv.SONARAEM_OTEL_SAMPLING_RATE,
 			enabled: webEnv.SONARAEM_OTEL_ENABLED,
 			environment: webEnv.OBS_ENVIRONMENT,
@@ -19,8 +18,7 @@ export async function register() {
 								webEnv.SONARAEM_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT,
 							metricsEndpoint:
 								webEnv.SONARAEM_OTEL_EXPORTER_OTLP_METRICS_ENDPOINT,
-							logsEndpoint:
-								webEnv.SONARAEM_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT,
+							logsEndpoint: webEnv.SONARAEM_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT,
 							headers: webEnv.SONARAEM_OTEL_EXPORTER_OTLP_HEADERS,
 							compression: webEnv.SONARAEM_OTEL_EXPORTER_OTLP_COMPRESSION,
 						}

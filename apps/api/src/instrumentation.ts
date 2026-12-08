@@ -1,7 +1,7 @@
-import type { Instrumentation } from "next";
 import { apiEnv } from "@sonaraem/env/presets/api";
 import { registerTracing } from "@sonaraem/tracing";
 import { configure as configureTrigger } from "@trigger.dev/sdk";
+import type { Instrumentation } from "next";
 
 export async function register() {
 	// @trigger.dev/sdk defaults to reading process.env.TRIGGER_SECRET_KEY, but

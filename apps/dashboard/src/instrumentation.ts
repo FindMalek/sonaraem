@@ -1,6 +1,6 @@
-import type { Instrumentation } from "next";
 import { dashboardEnv } from "@sonaraem/env/presets/dashboard";
 import { registerTracing } from "@sonaraem/tracing";
+import type { Instrumentation } from "next";
 
 export async function register() {
 	if (dashboardEnv.SONARAEM_OTEL_SERVICE_NAME) {
