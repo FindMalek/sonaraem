@@ -1,5 +1,5 @@
 ---
-description: Web app conventions — public-facing pages, minimal client state
+description: Web app conventions, static retired page
 globs:
   - "apps/web/**"
 alwaysApply: false
@@ -9,13 +9,7 @@ alwaysApply: false
 
 ## Purpose
 
-Public-facing marketing/landing pages and waitlist signup. No authenticated routes. Minimal JavaScript.
-
-## Waitlist
-
-- Landing page waitlist form → `orpc.waitlist.signup` (public)
-- Confirmation email links to `/waiting?token=...` (HMAC-signed; no raw email in URL)
-- `/login` redirects to dashboard login for returning approved users
+Sonaraem is retired. The web app is one static page that says so, explains how it worked and links to lodesong. No env, no database, no api calls. `/login`, `/privacy`, `/terms` and `/waiting` redirect to `/`.
 
 ## Conventions
 

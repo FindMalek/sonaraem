@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
 		name: "Sonaraem",
 		short_name: "Sonaraem",
 		description:
-			"Sonaraem uses AI to analyze your music library and automatically create meaningful playlists from your songs.",
+			"Sonaraem is retired. It turned a Spotify library into mood playlists. I moved on to lodesong.",
 		theme_color: "#14161a",
 		background_color: "#14161a",
 		display: "standalone",
