@@ -3,7 +3,7 @@ const stages = [
 	{ name: "Lyrics", text: "Fetch lyrics from LRCLIB" },
 	{ name: "Classify", text: "An LLM tags mood, theme, energy, era, genre" },
 	{ name: "Embed", text: "Turn each tag set into a vector" },
-	{ name: "Cluster", text: "Group songs that sound alike" },
+	{ name: "Cluster", text: "Group similar songs" },
 	{ name: "Generate", text: "Name each group, mix up the artists" },
 	{ name: "Match", text: "Fit new songs into old playlists" },
 	{ name: "Export", text: "Push the playlists back", spotify: true },
@@ -42,7 +42,7 @@ export function Pipeline() {
 										: "mt-auto text-[11px] text-muted-foreground"
 								}
 							>
-								{spotify ? "Spotify API" : "Local, on Postgres"}
+								{spotify ? "Spotify API" : "No Spotify call"}
 							</p>
 						</li>
 					);

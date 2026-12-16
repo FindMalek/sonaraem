@@ -14,7 +14,7 @@ function TextLink({
 	return (
 		<a
 			href={href}
-			className="text-foreground underline underline-offset-2 hover:text-primary"
+			className="text-foreground underline underline-offset-2 hover:no-underline"
 		>
 			{children}
 		</a>
@@ -53,9 +53,8 @@ export default function RetiredPage() {
 					</h1>
 					<p className="mt-4 max-w-xl text-muted-foreground text-sm leading-relaxed sm:mt-6 sm:text-base">
 						I stopped working on it and it's no longer maintained. The
-						dashboard, the waitlist and the api are switched off, so nothing
-						touches your Spotify account anymore. If you signed in once, you can
-						remove it under{" "}
+						dashboard, the waitlist and the api are switched off. If you signed
+						in once, you can remove its access under{" "}
 						<TextLink href={links.spotifyApps}>Spotify apps</TextLink>.
 					</p>
 				</div>
@@ -63,11 +62,11 @@ export default function RetiredPage() {
 				<Section title="How it worked">
 					<p className="max-w-xl text-muted-foreground text-sm leading-relaxed">
 						Spotify gives you a flat pile of liked songs. Sonaraem pulled your
-						whole library, had an LLM read every track (mood, theme,
-						energy, era, genre), grouped the songs that belong together and
-						pushed named playlists back to your account. Like a friend who has
-						heard your whole collection and says "these forty are all late
-						night, minor key, downtempo".
+						whole library, had an LLM read every track (mood, theme, energy,
+						era, genre), grouped the songs that belong together and pushed named
+						playlists back to your account. Like a friend who has heard your
+						whole collection and says "these forty are all late night, minor
+						key, downtempo".
 					</p>
 					<Pipeline />
 				</Section>
@@ -77,9 +76,9 @@ export default function RetiredPage() {
 						Spotify caps an app in dev mode at 5 users, and getting past that
 						needs a registered business. I built a scheduler that rotated
 						friends through those 5 seats, then found out Spotify also only
-						allows 5 allowlist adds a day for the whole app. Most of the work
-						became fighting the platform instead of making the playlists
-						better. The full story is in{" "}
+						allows 5 allowlist adds a day for the whole app. Keeping it running
+						for a few friends turned into more hassle than it was worth, so I'm
+						stopping here. The full story is in{" "}
 						<TextLink href={links.allowlistPost}>
 							Five seats, five adds a day
 						</TextLink>
@@ -91,23 +90,24 @@ export default function RetiredPage() {
 					<p className="max-w-xl text-muted-foreground text-sm leading-relaxed">
 						I got tired of Spotify. The UI kept changing under me and every
 						update moved something I used. So I built lodesong, a player that
-						never changes unless I change it. It streams my own library from
-						my home lab through Navidrome, with gapless playback, synced lyrics,
+						never changes unless I change it. It streams my own library from my
+						home lab through Navidrome, with gapless playback, synced lyrics,
 						offline songs and a keyboard shortcut for everything.
 					</p>
-					<a
-						href={links.lodesong}
-						className="block border border-border transition-colors hover:border-foreground"
-					>
+					<figure className="flex flex-col gap-2">
 						<Image
 							src="/lodesong-queue.webp"
 							alt="lodesong album page with the queue panel open on the right and the player bar at the bottom."
 							width={1600}
 							height={1000}
-							className="h-auto w-full"
+							sizes="(min-width: 768px) 672px, 100vw"
+							className="h-auto w-full border border-border"
 							priority
 						/>
-					</a>
+						<figcaption className="text-muted-foreground text-xs">
+							lodesong on a generated demo library, not my music.
+						</figcaption>
+					</figure>
 					<div className="flex flex-col gap-3 sm:flex-row">
 						<a
 							href={links.lodesong}
