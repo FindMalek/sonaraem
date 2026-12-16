@@ -1,93 +1,140 @@
-import { WEB_ROUTES } from "@sonaraem/common/utils/routes";
-import { env } from "@sonaraem/env/web";
 import { SonaraemBrandHeader } from "@sonaraem/ui";
-import type { Route } from "next";
-import Link from "next/link";
+import Image from "next/image";
 
-import { WaitlistForm } from "@/components/waitlist-form";
+import { Pipeline } from "@/components/pipeline";
+import { links } from "@/lib/site";
 
-const dashboardLoginUrl = `${env.NEXT_PUBLIC_SONARAEM_DASHBOARD_URL?.replace(/\/$/, "") ?? "http://127.0.0.1:3003"}/login`;
-
-export default function WaitlistPage() {
+function TextLink({
+	href,
+	children,
+}: {
+	href: string;
+	children: React.ReactNode;
+}) {
 	return (
-		<div className="flex h-full min-h-svh flex-col bg-background font-sans">
-			<div className="flex flex-1 flex-col justify-between p-6 sm:p-12 lg:p-16">
-				<SonaraemBrandHeader />
+		<a
+			href={href}
+			className="text-foreground underline underline-offset-2 hover:text-primary"
+		>
+			{children}
+		</a>
+	);
+}
 
-				{/* Hero */}
-				<div className="mt-8 mb-6 max-w-2xl border-foreground border-l-4 pl-5 sm:mt-16 sm:mb-16 sm:pl-8">
-					<h1 className="font-semibold text-3xl text-foreground leading-tight tracking-tight sm:text-5xl md:text-6xl">
-						Your Spotify library,
-						<br />
-						intelligently organized.
+function Section({
+	title,
+	children,
+}: {
+	title: string;
+	children: React.ReactNode;
+}) {
+	return (
+		<section className="flex flex-col gap-4 border-border border-t pt-8 sm:pt-12">
+			<h2 className="font-semibold text-foreground text-lg">{title}</h2>
+			{children}
+		</section>
+	);
+}
+
+export default function RetiredPage() {
+	return (
+		<main className="min-h-svh bg-background font-sans">
+			<div className="mx-auto flex max-w-3xl flex-col gap-10 px-6 py-10 sm:gap-14 sm:px-12 sm:py-16">
+				<div className="flex items-center justify-between">
+					<SonaraemBrandHeader />
+					<span className="border border-border px-2 py-0.5 text-muted-foreground text-xs uppercase tracking-widest">
+						Retired
+					</span>
+				</div>
+
+				<div className="border-foreground border-l-4 pl-5 sm:pl-8">
+					<h1 className="font-semibold text-3xl text-foreground leading-tight tracking-tight sm:text-5xl">
+						Sonaraem is retired.
 					</h1>
-					<p className="mt-4 max-w-md text-muted-foreground text-sm leading-snug sm:mt-6 sm:text-base sm:leading-relaxed">
-						Sonaraem uses AI to analyze your library and build meaningful
-						playlists—no manual sorting through thousands of tracks.
+					<p className="mt-4 max-w-xl text-muted-foreground text-sm leading-relaxed sm:mt-6 sm:text-base">
+						I stopped working on it and it's no longer maintained. The
+						dashboard, the waitlist and the api are switched off, so nothing
+						touches your Spotify account anymore. If you signed in once, you can
+						remove it under{" "}
+						<TextLink href={links.spotifyApps}>Spotify apps</TextLink>.
 					</p>
 				</div>
 
-				<div className="hidden flex-1 sm:block" />
-			</div>
+				<Section title="How it worked">
+					<p className="max-w-xl text-muted-foreground text-sm leading-relaxed">
+						Spotify gives you a flat pile of liked songs. Sonaraem pulled your
+						whole library, had an LLM read every track (mood, theme,
+						energy, era, genre), grouped the songs that belong together and
+						pushed named playlists back to your account. Like a friend who has
+						heard your whole collection and says "these forty are all late
+						night, minor key, downtempo".
+					</p>
+					<Pipeline />
+				</Section>
 
-			<div className="border-border border-t bg-card px-6 py-6 sm:px-12 sm:py-12 lg:px-16">
-				<div className="mx-auto max-w-2xl lg:mx-0">
-					<div className="flex flex-col gap-5 sm:gap-8">
-						<div className="flex flex-col gap-2 sm:gap-3">
-							<h2 className="font-semibold text-foreground text-lg">
-								Join the waitlist
-							</h2>
-							<p className="max-w-md text-muted-foreground text-sm leading-snug sm:leading-relaxed">
-								We're in early testing and inviting a small group of users to
-								try Sonaraem first.
-							</p>
-						</div>
+				<Section title="Why I stopped">
+					<p className="max-w-xl text-muted-foreground text-sm leading-relaxed">
+						Spotify caps an app in dev mode at 5 users, and getting past that
+						needs a registered business. I built a scheduler that rotated
+						friends through those 5 seats, then found out Spotify also only
+						allows 5 allowlist adds a day for the whole app. Most of the work
+						became fighting the platform instead of making the playlists
+						better. The full story is in{" "}
+						<TextLink href={links.allowlistPost}>
+							Five seats, five adds a day
+						</TextLink>
+						.
+					</p>
+				</Section>
 
-						<div className="border border-foreground p-3 sm:p-4">
-							<p className="font-semibold text-foreground text-sm">
-								First 3 months free
-							</p>
-							<p className="mt-1 text-muted-foreground text-sm leading-snug">
-								Approved waitlist members get full access at no cost for 3
-								months.
-							</p>
-						</div>
-
-						<WaitlistForm />
-
-						<p className="text-muted-foreground text-xs leading-snug">
-							Early access is limited to 25 users—we'll invite gradually as
-							spots open.
-						</p>
-
-						<p className="text-muted-foreground text-xs">
-							Already approved?{" "}
-							<Link
-								href={dashboardLoginUrl as Route}
-								className="text-foreground underline underline-offset-2"
-							>
-								Sign in with Spotify
-							</Link>
-						</p>
-
-						<p className="text-muted-foreground text-xs">
-							<Link
-								href={WEB_ROUTES.privacy.path as Route}
-								className="underline underline-offset-2 hover:text-foreground"
-							>
-								Privacy Policy
-							</Link>
-							<span className="mx-2">·</span>
-							<Link
-								href={WEB_ROUTES.terms.path as Route}
-								className="underline underline-offset-2 hover:text-foreground"
-							>
-								Terms of Service
-							</Link>
-						</p>
+				<Section title="What I use now: lodesong">
+					<p className="max-w-xl text-muted-foreground text-sm leading-relaxed">
+						I got tired of Spotify. The UI kept changing under me and every
+						update moved something I used. So I built lodesong, a player that
+						never changes unless I change it. It streams my own library from
+						my home lab through Navidrome, with gapless playback, synced lyrics,
+						offline songs and a keyboard shortcut for everything.
+					</p>
+					<a
+						href={links.lodesong}
+						className="block border border-border transition-colors hover:border-foreground"
+					>
+						<Image
+							src="/lodesong-queue.webp"
+							alt="lodesong album page with the queue panel open on the right and the player bar at the bottom."
+							width={1600}
+							height={1000}
+							className="h-auto w-full"
+							priority
+						/>
+					</a>
+					<div className="flex flex-col gap-3 sm:flex-row">
+						<a
+							href={links.lodesong}
+							className="bg-foreground px-4 py-2 text-center font-medium text-background text-sm hover:bg-foreground/90"
+						>
+							Try lodesong
+						</a>
+						<a
+							href={links.lodesongCaseStudy}
+							className="border border-border px-4 py-2 text-center font-medium text-foreground text-sm hover:border-foreground"
+						>
+							How I built it
+						</a>
 					</div>
-				</div>
+				</Section>
+
+				<footer className="flex flex-col gap-2 border-border border-t pt-6 text-muted-foreground text-xs sm:flex-row sm:justify-between">
+					<p>
+						The code stays on <TextLink href={links.repo}>GitHub</TextLink>.
+						More in the{" "}
+						<TextLink href={links.sonaraemCaseStudy}>case study</TextLink>.
+					</p>
+					<p>
+						Built by <TextLink href={links.author}>Malek</TextLink>.
+					</p>
+				</footer>
 			</div>
-		</div>
+		</main>
 	);
 }

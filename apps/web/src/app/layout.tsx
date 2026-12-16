@@ -1,32 +1,20 @@
 import "@sonaraem/ui/styles/globals.css";
-import { env } from "@sonaraem/env/web";
-import { UmamiScript } from "@sonaraem/ui";
 import type { Metadata, Viewport } from "next";
 
-import AppProviders from "@/components/app-providers";
-import { getSiteUrl } from "@/lib/site-url";
+import { siteUrl } from "@/lib/site";
 
-const siteUrl = getSiteUrl();
-const title = "Sonaraem — Your Spotify library, intelligently organized.";
+const title = "Sonaraem is retired";
 const description =
-	"Sonaraem uses AI to analyze your music library and automatically create meaningful playlists from your songs.";
+	"Sonaraem turned a Spotify library into mood playlists. It's no longer maintained. I moved on to lodesong.";
 
 export const metadata: Metadata = {
 	metadataBase: new URL(siteUrl),
 	title: {
 		default: title,
-		template: "%s — Sonaraem",
+		template: "%s · Sonaraem",
 	},
 	description,
-	keywords: [
-		"Spotify playlist generator",
-		"AI music organization",
-		"Spotify library",
-		"automatic playlists",
-		"music discovery AI",
-	],
-	authors: [{ name: "Sonaraem" }],
-	creator: "Sonaraem",
+	authors: [{ name: "Malek Gara-Hellal", url: "https://www.findmalek.com" }],
 	robots: {
 		index: true,
 		follow: true,
@@ -39,7 +27,7 @@ export const metadata: Metadata = {
 		siteName: "Sonaraem",
 	},
 	twitter: {
-		card: "summary_large_image",
+		card: "summary",
 		title,
 		description,
 	},
@@ -49,42 +37,14 @@ export const viewport: Viewport = {
 	themeColor: "#14161a",
 };
 
-const structuredData = {
-	"@context": "https://schema.org",
-	"@graph": [
-		{
-			"@type": "WebSite",
-			name: "Sonaraem",
-			url: siteUrl,
-		},
-		{
-			"@type": "SoftwareApplication",
-			name: "Sonaraem",
-			applicationCategory: "MusicApplication",
-			operatingSystem: "Web",
-			description,
-		},
-	],
-};
-
 export default function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" suppressHydrationWarning>
-			<body className="antialiased">
-				<script
-					type="application/ld+json"
-					dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-				/>
-				<AppProviders>{children}</AppProviders>
-				<UmamiScript
-					url={env.NEXT_PUBLIC_UMAMI_URL}
-					websiteId={env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
-				/>
-			</body>
+		<html lang="en" className="dark">
+			<body className="antialiased">{children}</body>
 		</html>
 	);
 }
